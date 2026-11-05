@@ -5,7 +5,7 @@ Camera data is hardcoded in `script.js` as parallel arrays per source (IDs, lati
 | Source | Arrays | Cameras | Camera list from | Image base URL | Last refreshed |
 |---|---|---|---|---|---|
 | DriveBC | `driveBC*` | 1067 | [DriveBC API: webcams](https://www.drivebc.ca/api/webcams/?) | `https://www.drivebc.ca/images/` | 2026-10-28 |
-| City of Vancouver | `vancouver*` | 845 | [Vancouver Open Data: web-cam-url-links](https://opendata.vancouver.ca/explore/dataset/web-cam-url-links/) + each camera page | `https://trafficcams.vancouver.ca/cameraimages/` | 2026-10-28 |
+| City of Vancouver | `vancouver*` | 847 | [Vancouver Open Data: web-cam-url-links](https://opendata.vancouver.ca/explore/dataset/web-cam-url-links/) + each camera page | `https://trafficcams.vancouver.ca/cameraimages/` | 2026-10-28 (41st & Boulevards fixed 2026-11-04) |
 | City of Richmond | `richmond*` | 600 | [City traffic cameras map](https://www.richmond.ca/services/transportation/trafficcameras/default.aspx) | `https://www.richmond.ca/trafficcam/` | 2026-10-08 |
 | Township of Langley | `langley*` | 14 | [ArcGIS: TrafficCamerasTourPnts3](https://services5.arcgis.com/frpHL0Fv8koQRVWY/arcgis/rest/services/TrafficCamerasTourPnts3/FeatureServer?f=json) | `https://tolwestus2filestore.blob.core.windows.net/$web/traffic/` | 2026-10-28 |
 | City of Chilliwack | `chilliwack*` | 26 | [City camera page](https://www.chilliwack.com/main/page.cfm?id=1528) / `https://api.chilliwack.com/v1/cameras/public`; coordinates placed by hand | `https://api.chilliwack.com/v1/cameras/public/` | 2026-10-28 |
@@ -40,6 +40,9 @@ Cameras that are listed but temporarily offline still serve a placeholder image 
 - Locations: `https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/web-cam-url-links/exports/json` (one record per intersection, with coordinates and a `url` to its camera page).
 - Each camera page lists one `<img src="cameraimages/<ID>.jpg">` per direction, under a label such as "North". The camera ID is `<ID>`, and the orientation comes from that label.
 - `BurrardBridgeMidspanSouthSouth` is live but not linked from any page, so it is added by hand under Burrard St Bridge.
+- The open data is not always current. Cross-check it against the page links on `https://trafficcams.vancouver.ca/` (the index).
+- Known gap: the open data still has one record, "Boulevards and W 41st Av" (`boulevards41.htm`), but the city split it into `westBoulevard41.htm` (WBlvd41North/West/South) and `eastBoulevard41.htm` (EBlvd41North/East/South). The old page's images (`WBlvdNorth41`, etc.) stopped updating on 2026-10-27 and show an "out-of-service" placeholder. Use the two new pages. Their coordinates come from OpenStreetMap: West Blvd 49.234676, -123.155715 (moved about 15 m NW of the OSM intersection so the pin is not hidden under map features); East Blvd 49.234573, -123.154945.
+- A camera showing the placeholder (24,621 bytes) can just be offline. It is stale only if its Last-Modified date stops advancing.
 
 ### City of Richmond
 - Source: `https://www.richmond.ca/services/transportation/trafficcameras/default.aspx`, an ASP.NET page with a Mapbox map. Cameras load dynamically, so the page HTML has no static list.
