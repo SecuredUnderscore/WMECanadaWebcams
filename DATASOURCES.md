@@ -4,31 +4,33 @@ Camera data is hardcoded in `script.js` as parallel arrays per source (IDs, lati
 
 | Source | Arrays | Cameras | Camera list from | Image base URL | Last refreshed |
 |---|---|---|---|---|---|
-| DriveBC | `driveBC*` | 1073 | [DriveBC API: webcams](https://www.drivebc.ca/api/webcams/?) | `https://www.drivebc.ca/images/` | 2026-12-13 |
-| City of Vancouver | `vancouver*` | 851 | [Vancouver Open Data: web-cam-url-links](https://opendata.vancouver.ca/explore/dataset/web-cam-url-links/) + each camera page | `https://trafficcams.vancouver.ca/cameraimages/` | 2026-12-13 |
-| City of Richmond | `richmond*` | 602 | [City traffic cameras map](https://www.richmond.ca/services/transportation/trafficcameras/default.aspx) | `https://www.richmond.ca/trafficcam/` | 2026-12-13 |
-| Township of Langley | `langley*` | 14 | [ArcGIS: TrafficCamerasTourPnts3](https://services5.arcgis.com/frpHL0Fv8koQRVWY/arcgis/rest/services/TrafficCamerasTourPnts3/FeatureServer?f=json) | `https://tolwestus2filestore.blob.core.windows.net/$web/traffic/` | 2026-12-13 |
-| City of Chilliwack | `chilliwack*` | 26 | [City camera page](https://www.chilliwack.com/main/page.cfm?id=1528) / `https://api.chilliwack.com/v1/cameras/public`; coordinates placed by hand | `https://api.chilliwack.com/v1/cameras/public/` | 2026-12-13 |
-| City of Surrey | `surrey*` | 601 | [Surrey Open Data: Traffic Cameras (ArcGIS FeatureServer)](https://services5.arcgis.com/YRpe0VKTJytZSSIB/arcgis/rest/services/Traffic%20Cameras/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson) | `https://stcameleonprod.blob.core.windows.net/prodcameleon-blob/` | 2026-12-13 |
-| City of Toronto | `toronto*` | 1497 | [City of Toronto open data: Traffic Camera List (GeoJSON, EPSG:4326)](https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_show?id=traffic-cameras) | `https://opendata.toronto.ca/transportation/tmc/rescucameraimages/` | 2026-12-13 |
-| York Region, ON | `York*` | 394 | [York Open Data: Traffic MapServer layer 0](https://ww8.yorkmaps.ca/arcgis/rest/services/OpenData/Traffic/MapServer/0/query?f=json&where=1%3D1&returnGeometry=true&outFields=*&outSR=4326) | `https://ww5.yorkmaps.ca/webtrafficimages/loc` | 2026-12-13 |
-| City of Ottawa | `Ottawa*` | 403 | `https://traffic.ottawa.ca/map/service/camera` (CITY-owned only) | `https://traffic.ottawa.ca/camera?id=` | 2026-12-13 |
-| City of Calgary | `Calgary*` | 220 | [Calgary Open Data: Traffic Cameras (k7p9-kppz)](https://data.calgary.ca/resource/k7p9-kppz.json?$limit=5000) + unlisted live cameras | `https://trafficcam.calgary.ca/` | 2026-12-13 |
+| DriveBC | `driveBC*` | 1073 | [DriveBC API: webcams](https://www.drivebc.ca/api/webcams/?) | `https://www.drivebc.ca/images/` | 2026-12-14 |
+| City of Vancouver | `vancouver*` | 851 | [Vancouver Open Data: web-cam-url-links](https://opendata.vancouver.ca/explore/dataset/web-cam-url-links/) + each camera page | `https://trafficcams.vancouver.ca/cameraimages/` | 2026-12-14 |
+| City of Richmond | `richmond*` | 602 | [City traffic cameras map](https://www.richmond.ca/services/transportation/trafficcameras/default.aspx) | `https://www.richmond.ca/trafficcam/` | 2026-12-14 |
+| Township of Langley | `langley*` | 14 | [ArcGIS: TrafficCamerasTourPnts3](https://services5.arcgis.com/frpHL0Fv8koQRVWY/arcgis/rest/services/TrafficCamerasTourPnts3/FeatureServer?f=json) | `https://tolwestus2filestore.blob.core.windows.net/$web/traffic/` | 2026-12-14 |
+| City of Chilliwack | `chilliwack*` | 26 | [City camera page](https://www.chilliwack.com/main/page.cfm?id=1528) / `https://api.chilliwack.com/v1/cameras/public`; coordinates placed by hand | `https://api.chilliwack.com/v1/cameras/public/` | 2026-12-14 |
+| City of Surrey | `surrey*` | 602 | [Surrey Open Data: Traffic Cameras (ArcGIS FeatureServer)](https://services5.arcgis.com/YRpe0VKTJytZSSIB/arcgis/rest/services/Traffic%20Cameras/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson) | `https://stcameleonprod.blob.core.windows.net/prodcameleon-blob/` | 2026-12-14 |
+| City of Toronto | `toronto*` | 1497 | [City of Toronto open data: Traffic Camera List (GeoJSON, EPSG:4326)](https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_show?id=traffic-cameras) | `https://opendata.toronto.ca/transportation/tmc/rescucameraimages/` | 2026-12-14 |
+| York Region, ON | `York*` | 394 | [York Open Data: Traffic MapServer layer 0](https://ww8.yorkmaps.ca/arcgis/rest/services/OpenData/Traffic/MapServer/0/query?f=json&where=1%3D1&returnGeometry=true&outFields=*&outSR=4326) | `https://ww5.yorkmaps.ca/webtrafficimages/loc` | 2026-12-14 |
+| City of Ottawa | `Ottawa*` | 403 | `https://traffic.ottawa.ca/map/service/camera` (CITY-owned only) | `https://traffic.ottawa.ca/camera?id=` | 2026-12-14 |
+| City of Calgary | `Calgary*` | 220 | [Calgary Open Data: Traffic Cameras (k7p9-kppz)](https://data.calgary.ca/resource/k7p9-kppz.json?$limit=5000) + unlisted live cameras | `https://trafficcam.calgary.ca/` | 2026-12-14 |
 | Alberta 511 | `ABProvincial*` | 409 | `https://511.alberta.ca/map/mapIcons/Cameras` + `/tooltip/Cameras/<site>`, minus City of Calgary copies | `https://511.alberta.ca/map/Cctv/` | 2026-12-13 |
-| Ontario 511 | `ONProvincial*` | 1718 | `https://511on.ca/List/GetData/Cameras` (paged, 100 per page) | `https://511on.ca/map/Cctv/` | 2026-12-13 |
-| Québec 511 | `QuebecProvincial*` | 695 | [Québec 511 open data: Camera (GeoJSON, WFS `ms:infos_cameras`)](https://ws.mapserver.transports.gouv.qc.ca/swtq?service=wfs&version=2.0.0&request=getfeature&typename=ms:infos_cameras&outfile=Camera&srsname=EPSG:4326&outputformat=geojson) | `https://www.quebec511.info/Images/Cameras/` | 2026-12-13 |
-| Manitoba 511 | `MBProvincial*` | 47 | `https://www.manitoba511.ca/List/GetData/Cameras` (cross-check: `/map/mapIcons/Cameras`) | `https://www.manitoba511.ca/map/Cctv/` | 2026-12-13 |
-| Saskatchewan Highway Hotline | `SKProvincial*` | 61 | `https://hotline.gov.sk.ca/List/GetData/Cameras` (cross-check: `/map/mapIcons/Cameras`) | `https://hotline.gov.sk.ca/map/Cctv/` | 2026-12-13 |
-| New Brunswick 511 | `NBProvincial*` | 66 | `https://511.gnb.ca/List/GetData/Cameras` (cross-check: `/map/mapIcons/Cameras`) | `https://511.gnb.ca/map/Cctv/` | 2026-12-13 |
-| Nova Scotia 511 | `NSProvincial*` | 57 | `https://511.novascotia.ca/List/GetData/Cameras` (cross-check: `/map/mapIcons/Cameras`) | `https://511.novascotia.ca/map/Cctv/` | 2026-12-13 |
-| Newfoundland 511 | `NLProvincial*` | 48 | `https://511nl.ca/List/GetData/Cameras` (cross-check: `/map/mapIcons/Cameras`) | `https://511nl.ca/map/Cctv/` | 2026-12-13 |
-| PEI 511 | `PEIProvincial*` | 8 | `https://511.gov.pe.ca/List/GetData/Cameras` (cross-check: `/map/mapIcons/Cameras`) | `https://511.gov.pe.ca/map/Cctv/` | 2026-12-13 |
+| Ontario 511 | `ONProvincial*` | 1718 | `https://511on.ca/List/GetData/Cameras` (paged, 100 per page) | `https://511on.ca/map/Cctv/` | 2026-12-14 |
+| Québec 511 | `QuebecProvincial*` | 695 | [Québec 511 open data: Camera (GeoJSON, WFS `ms:infos_cameras`)](https://ws.mapserver.transports.gouv.qc.ca/swtq?service=wfs&version=2.0.0&request=getfeature&typename=ms:infos_cameras&outfile=Camera&srsname=EPSG:4326&outputformat=geojson) | `https://www.quebec511.info/Images/Cameras/` | 2026-12-14 |
+| Manitoba 511 | `MBProvincial*` | 47 | `https://www.manitoba511.ca/List/GetData/Cameras` (cross-check: `/map/mapIcons/Cameras`) | `https://www.manitoba511.ca/map/Cctv/` | 2026-12-14 |
+| Saskatchewan Highway Hotline | `SKProvincial*` | 63 | `https://hotline.gov.sk.ca/List/GetData/Cameras` (cross-check: `/map/mapIcons/Cameras`) | `https://hotline.gov.sk.ca/map/Cctv/` | 2026-12-14 |
+| New Brunswick 511 | `NBProvincial*` | 67 | `https://511.gnb.ca/List/GetData/Cameras` (cross-check: `/map/mapIcons/Cameras`) | `https://511.gnb.ca/map/Cctv/` | 2026-12-14 |
+| Nova Scotia 511 | `NSProvincial*` | 57 | `https://511.novascotia.ca/List/GetData/Cameras` (cross-check: `/map/mapIcons/Cameras`) | `https://511.novascotia.ca/map/Cctv/` | 2026-12-14 |
+| Newfoundland 511 | `NLProvincial*` | 48 | `https://511nl.ca/List/GetData/Cameras` (cross-check: `/map/mapIcons/Cameras`) | `https://511nl.ca/map/Cctv/` | 2026-12-14 |
+| PEI 511 | `PEIProvincial*` | 8 | `https://511.gov.pe.ca/List/GetData/Cameras` (cross-check: `/map/mapIcons/Cameras`) | `https://511.gov.pe.ca/map/Cctv/` | 2026-12-14 |
 
 `?` means the original camera list source isn't recorded yet. Fill it in when the source is next refreshed.
 
 Cameras that are listed but temporarily offline still serve a placeholder image ("not available" / "out-of-service"). They are kept. Cameras missing from the source list are dropped.
 
 A refresh done on 2026-12-12 was not released. It was redone from the 2026-12-11 data on 2026-12-13. What the 2026-12-12 refresh found is kept in the notes below under that date.
+
+The 2026-12-14 refresh (local date; 2026-12-15 UTC) changed Surrey, Saskatchewan and New Brunswick. Alberta 511 could not be fetched and keeps its 2026-12-13 data.
 
 ## Refresh notes
 
@@ -47,6 +49,7 @@ A refresh done on 2026-12-12 was not released. It was redone from the 2026-12-11
 - A camera showing the placeholder (24,621 bytes) can just be offline. It is stale only if its Last-Modified date stops advancing.
 - On 2026-12-12 and 2026-12-13 the open data lists `granville33.htm` and `main41.htm`, which the index does not link. Both pages are live and their cameras are in the script. Five index links differ from the open data only in letter case (for example `eastBoulevard41.htm` / `eastboulevard41.htm`); both spellings load.
 - On 2026-12-13 the open data export returned its records in a different order from the script's page order (221 pages, 850 cameras). The script's order is kept.
+- 2026-12-14: 221 pages, 850 cameras plus `BurrardBridgeMidspanSouthSouth`, unchanged. The index still does not link `granville33.htm` and `main41.htm`.
 
 ### City of Richmond
 - Source: `https://www.richmond.ca/services/transportation/trafficcameras/default.aspx`, an ASP.NET page with a Leaflet map. The page HTML has one `L.marker([lat, lon], …)` per intersection, each linking to `IntersectionDetails.aspx?id=<n>`.
@@ -76,6 +79,7 @@ A refresh done on 2026-12-12 was not released. It was redone from the 2026-12-11
 - 2026-12-12: OBJECTID 148 (88 Ave & 164 St) lists `TMCNVR03/enc_88_164_cam1.pano`, which returns 404 (so does `.pano.jpg`). `TMCNVR03/enc_88_164_pano.jpg` is live but not listed under that name. Left out (Jaxon, 2026-12-12). Same on 2026-12-13.
 - 2026-12-12: OBJECTID 444 lists `TMCNVR09/enc_80 _120A_pano.jpg`, with a space. That address, `enc_80_120a_pano` and `enc_80_120A_pano` all return 404. Same on 2026-12-13.
 - 2026-12-13: 708 features, 630 of them with a blob image (624 different images). 25 listed blob images return 404 as listed: the three above, the two `enc_83A_140_*` case typos, and 20 others that are not in the script. OBJECTID 68's `IMAGE` (`TMCNVR04/enc_88_150_pano.jpg`) has a line break and a space after it in the data; trimmed, it loads.
+- 2026-12-14: `TMCNVR07/enc_70_kgbv_cam1` (OBJECTID 92, 70 Ave & King George Blvd) loads again (JPEG, Last-Modified the same minute) and was added back with the data's coordinates. 624 different blob images are listed; the other 22 that are not in the script still return 404 as listed, including OBJECTID 148 and 444.
 
 ### City of Toronto
 - Each location gives `IMAGEURL` (`CameraImages/loc<id>.jpg`, the live view, blank orientation) plus up to four `REFURLn`/`DIRECTIONn` pairs (`ComparisonImages/loc<id><n|e|s|w>.jpg`, static reference views).
@@ -89,6 +93,7 @@ A refresh done on 2026-12-12 was not released. It was redone from the 2026-12-11
 - 2026-12-11: the open data now lists `loc19`, `loc20`, `loc128`, `loc171`, `loc180`, `loc210`, `loc223` and the new `loc224`, `loc225`, so all of them use its coordinates. It no longer lists `loc94`, `loc102`, `loc115`, `loc187`, `loc193`. `loc94` and `loc102` are live and kept by hand with their previous coordinates. `loc115`, `loc187`, `loc193` were dropped as stale (frames from 2026-11-28, 2026-12-07, 2026-12-05). Still stale and unlisted: `loc109`, `loc159`, `loc169`. `loc226` to `loc245` return 404.
 - 2026-12-12: the open data lists `loc102` again (same coordinates). It no longer lists `loc153` (Country Hills Bv & Sarcee Tr NW) or `loc211` (Citadel Gt/Nose Hill Dr & Country Hills Bv NW). Their frames had stopped only hours before (at 2026-12-12 23:45 UTC and 2026-12-13 03:14 UTC, unchanged through 05:22 UTC). Both kept by hand with their previous coordinates (Jaxon, 2026-12-12). `loc94` is still unlisted and live, kept by hand. Still stale and unlisted: `loc109`, `loc115`, `loc159`, `loc169`, `loc187`, `loc193`. `loc226` to `loc250` return 404.
 - 2026-12-13: the open data lists 217 cameras, all in the script with the same coordinates. `loc153` and `loc211` are still unlisted but live again (15 and 16 different frames in 41 downloads between 00:39 and 00:54 UTC on 2026-12-14). `loc94` is unlisted and live. All three are kept by hand with their previous coordinates. Still stale and unlisted: `loc109`, `loc115`, `loc159`, `loc169`, `loc187`, `loc193`. `loc226` to `loc260` return 404.
+- 2026-12-14 (04:00 UTC on 2026-12-15): the open data lists 219 cameras, all in the script with the same coordinates. It lists `loc153` and `loc211` again (same coordinates). `loc94` is still unlisted, and its frame has stopped: four downloads from 04:01 to 04:05 UTC gave the same bytes, Last-Modified 2026-12-15 02:22:24 UTC. Kept by hand, not decided. `loc187` and `loc193` (dropped as stale on 2026-12-11, unlisted) are live again (four different frames in four downloads, Last-Modified 04:04 UTC). Not added, not decided. Still stale and unlisted: `loc109` (2026-11-03), `loc115` (2026-11-28), `loc159`, `loc169` (2026-06-30). `loc226` to `loc260` return 404.
 - Live frames update about once a minute.
 
 ### City of Ottawa
@@ -100,6 +105,7 @@ A refresh done on 2026-12-12 was not released. It was redone from the 2026-12-11
 - Camera ID is `FACILITYID`, which matches `photo` (`.../webtrafficimages/loc<ID>.jpg`).
 - On 2026-12-12 the image host `ww5.yorkmaps.ca` returned HTTP 503 for every request, including its root, on several checks over about an hour. The camera list was unchanged.
 - On 2026-12-13 the image host still returned HTTP 503 (five requests at 00:30 and 00:36 UTC on 2026-12-14, including its root). The camera list was unchanged (394). Whether the images load in a browser: not verified.
+- 2026-12-14: the camera list was unchanged (394). The image host was not checked.
 
 ### Alberta 511
 - `/map/mapIcons/Cameras` gives camera sites (`itemId`, location). Each site's `/tooltip/Cameras/<itemId>?lang=en` lists its views as `data-lazy="/map/Cctv/<id>"`, each under a `dirDescHeader`.
@@ -118,6 +124,7 @@ A refresh done on 2026-12-12 was not released. It was redone from the 2026-12-11
   - On 2026-12-12 this found 193 copies among 598 views. On 2026-12-13 (42 city passes during one Alberta pass) it found the same 193, each matching exactly one city camera and all in the 840×630 format, and removed 189 (598 → 409). Kept: `576`, `635`, `645`, `658`, which copy stale city cameras not in the Calgary arrays. Views `493` and `629` copy `loc94` and `loc153`, which are unlisted but kept in the Calgary arrays, so they are removed.
   - Views `638`, `639` and `640` all serve the live frame of `loc164` (11 Ave / 14 St SW). Because the hash is shared within Alberta 511, the placeholder rule keeps all three. So `640` duplicates the `loc164` pin, and `638` and `639` show `loc164`'s image at the positions of `loc162` and `loc163`. Same on 2026-12-13.
 - On 2026-12-13 view `339` returned a 15 KB PNG instead of a JPEG. It is listed, so it is kept. What it shows: not verified.
+- 2026-12-14 (03:55 UTC on 2026-12-15): `/map/mapIcons/Cameras` loaded (349 sites), then the first tooltip request (`/tooltip/Cameras/1`) was answered with HTTP 403. The run stopped on this host, so Alberta 511 was not refreshed: no tooltips, images or Calgary copy check. The data is the 2026-12-13 data.
 
 ### Ontario 511
 - `List/GetData/Cameras?query=<json>&lang=en-US` caps `length` at 100. Page through with `start` until reaching `recordsTotal`.
@@ -125,6 +132,7 @@ A refresh done on 2026-12-12 was not released. It was redone from the 2026-12-11
 - On 2026-12-11 the descriptions of 392 multi-view sites no longer matched the 2026-10-28 data (on the sites looked at, the labels were shifted by one view within the site). On 7 of 8 sites checked by eye, the "Looking Down" view was the one labelled `DOWN` in the 2026-10-28 data, not the one the site labels now. Views already in the script kept their 2026-10-28 orientation; only views new on 2026-12-11 use the current description. Check a few sites by eye before trusting the descriptions again.
 - On 2026-12-12 (977 sites, 1718 views, unchanged), 7 more sites where the two disagree were checked by eye. On 6 the script's `DOWN` view was the real down view. The exception was site 1323 (Hwy 401 at Dorchester Rd): view 2659 is the down view and 2660 shows a ramp. Its four views were set to the site's labels (2659 `DOWN`, 2660 `E`, 2661 `W`, 2662 `N`; Jaxon, 2026-12-12). Only DOWN or not DOWN was checked by eye. The 100 views added on 2026-12-11 still had the same descriptions.
 - On 2026-12-13 (977 sites, 1718 views, unchanged) the descriptions of site 1323 were still the ones above. 7 more sites where the site's "Looking Down" view is not the script's `DOWN` view were checked by eye (1, 8, 30, 140, 160, 1347, 1113). On 6 the script's `DOWN` view was the real down view. The exception is site 1113 (Highway 401 Eastbound at Union Road): the real down view is 2155, which the script labels `E` (its `DOWN` is 2156) and the site labels "Looking East" (its "Looking Down" is 2154). Left unchanged; not decided.
+- 2026-12-14: 977 sites, 1718 views, the same IDs and coordinates. Descriptions were not compared. Site 1113 is still not decided and unchanged.
 - A query that works: `{"columns":[{"data":null,"name":""},{"name":"sortOrder","s":true},{"name":"roadway","s":true},{"data":3,"name":""}],"order":[{"column":1,"dir":"asc"},{"column":2,"dir":"asc"}],"start":0,"length":100,"search":{"value":""}}`. A `start` past the end returns the first page again, not an empty page.
 - When a view has no description, the `description` field is left out.
 
@@ -134,12 +142,17 @@ A refresh done on 2026-12-12 was not released. It was redone from the 2026-12-11
 - On 2026-12-12 a few descriptions are place names (Manitoba 16 "PTH 75", 52 "511"; Newfoundland 49 "Cache River", 51 "Ranger Lake"). One has a direction: Newfoundland 26 "Route 1 facing Eastbound".
 - Saskatchewan `60` (54.40452334, -105.7883992) was no longer listed on 2026-12-12 and 2026-12-13 and was dropped. Its address still serves the "No live camera feed at this time" placeholder.
 - The query in the Ontario 511 notes works on all six hosts. On 2026-12-13 every list fit in one page and its site count matched `/map/mapIcons/Cameras`.
+- 2026-12-14: every list fit in one page and matched `/map/mapIcons/Cameras` (Manitoba 47, Saskatchewan 55, New Brunswick 58, Nova Scotia 57, Newfoundland 48, PEI 8 sites).
+  - Saskatchewan: `60` (Hwy 2 @ Weyakwin, same coordinates) is listed again and was added back. `9` (Hwy 9 @ Bainbridge Hill) and `49` (Hwy 16 @ Dalmeny Access) are new. `37` is no longer listed and was dropped; its address returns a 15 KB PNG. The three added views served live JPEGs. The new views were added at the end of the arrays.
+  - New Brunswick: `64` (site 55, Route 3 Thomaston Corner North, new) was added; it served a live JPEG.
+  - Manitoba, Nova Scotia, Newfoundland, PEI: unchanged.
 
 ### Québec 511
 - `NumeroCamera` is the still-image ID; its first letter picks the folder (G Gatineau, Q Québec, T TroisRivieres, M Montreal). `IDEcamera` is the replay/video ID.
 - Orientation comes from "(northward)" etc. in `DescriptionLocalisationEn` (also "(northbound)" etc., and the typo "(nortward)"). Other wording, such as "(Henri-IV, southward)" or "(direction est)", is left blank.
 - quebec511.info is behind Cloudflare, which blocks scripted requests. Check images in a browser.
 - 2026-12-13 (first seen 2026-12-12): added `4142`/`Q16909` and `4141`/`Q16908` (Route 169 at route Saint-André, Métabetchouan-Lac-à-la-Croix). The source gives their coordinates with only 3 decimals (48.413, -71.878).
+- 2026-12-14: 695 cameras, unchanged.
 
 ## Known issues
 - **Calgary / Alberta 511 overlap:** 188 of the 217 Calgary cameras (before loc210/loc223 were added) have an Alberta 511 camera within 150 m, because Alberta 511 republishes City of Calgary cameras. Resolved (2026-10-28): Alberta 511 views that are byte-identical copies of a City of Calgary camera were removed, keeping the Calgary pin (see the Alberta 511 refresh notes). Only 6 Calgary cameras still have an Alberta 511 camera within 150 m, and those are different (provincial) cameras. (Before the 2026-10-28 refresh, the Calgary arrays also didn't line up: 192 IDs but only 100 coordinates, so 92 cameras never loaded.)
