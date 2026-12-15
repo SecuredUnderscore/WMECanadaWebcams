@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         WME Canada Webcams
-// @version      2026.12.14.01
+// @version      2026.12.15.01
 // @description  WME Canada Webcams. Toggle On/Off through the layers sidebar. Provincial Cameras: Blue; Local Cameras: Orange. No required dependencies. Written by ThatVictoriaGuy (Discord: Secured_). Feel free to send new source requests to my Discord.
 // @author       ThatVictoriaGuy (Discord: Secured_)
 // @require      https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js

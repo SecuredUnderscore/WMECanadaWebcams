@@ -1,4 +1,4 @@
-Download the script here: https://greasyfork.org/en/scripts/514250-wme-canada-webcams
+# WME Canada Webcams
 
 Waze Map Editor Canada Webcams Viewer. Includes:
 
@@ -24,3 +24,5 @@ and York ON
 
 
 Toggle On/Off through the layers sidebar. Provincial Cameras: Blue; Local Cameras: Orange. No required dependencies. Written by ThatVictoriaGuy (Discord: Secured_). Feel free to send new source requests to my Discord.
+
+**[Install on Greasy Fork](https://greasyfork.org/en/scripts/514250-wme-canada-webcams)** · **[Source & issues on GitHub](https://github.com/SecuredUnderscore/WMECanadaWebcams)**
