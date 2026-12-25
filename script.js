@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         WME Canada Webcams
-// @version      2026.12.21.01
+// @version      2026.12.25.01
 // @description  WME Canada Webcams. Toggle On/Off through the layers sidebar. Provincial Cameras: Blue; Local Cameras: Orange. No required dependencies. Written by ThatVictoriaGuy (Discord: Secured_). Feel free to send new source requests to my Discord.
 // @author       ThatVictoriaGuy (Discord: Secured_)
 // @require      https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js
@@ -53,6 +53,7 @@
     //
     // Events
     function init(){
+        ui.addStyles(POPUP_STYLE);
         addCheckboxLayer();
         loadAllSources(); // Compile sources
         loadMapMarkers(); // Place all cameras on map
@@ -209,18 +210,153 @@
 
     //
     // UI
+  // ==UI KIT 1== Copied from WME-Script-Studio/templates/ui-kit.js. Edit it there, not here.
+  // `prefix` starts every class name, so scripts running side by side cannot restyle each other.
+  function createUiKit(prefix) {
+    const c = (name) => `${prefix}-${name}`;
+
+    const CSS = `
+      .${c("ui")} {
+        --text: var(--content_default, #202124); --muted: var(--content_p2, #55595e);
+        --border: var(--hairline, #d5d7db); --surface: var(--background_default, #ffffff);
+        --subtle: var(--background_variant, #f2f4f7); --hover: var(--surface_variant, #e8eaed);
+        --accent: var(--primary_variant, #0075e3); --go: var(--safe_variant, #118742);
+        --danger: var(--alarming_variant, #e42828); --on: var(--on_primary, #ffffff);
+        font-size: 12px; line-height: 1.4; color: var(--text);
+      }
+      .${c("tabpane")} { padding: 6px 4px 40px; }
+      .${c("ui")} h2 { font-family: inherit; letter-spacing: normal; font-size: 15px; font-weight: 700; line-height: 1.4; margin: 0 0 8px; padding: 0 !important; color: var(--text); }
+      .${c("ui")} h2 span { font-size: 13px; font-weight: 400; margin-left: 6px; color: var(--muted); }
+      .${c("ui")} h3 { font-family: inherit; font-size: 11px; font-weight: 700; line-height: 1.4; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 8px; padding: 0 !important; }
+
+      .${c("tabs")} { display: flex; gap: 4px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
+      .${c("tab")} { flex: 1; font: inherit; font-weight: 600; text-align: center; cursor: pointer; padding: 7px 4px; margin: 0 0 -1px;
+        color: var(--muted); background: none; border: 1px solid transparent; border-radius: 6px 6px 0 0; }
+      .${c("tab")}:hover { color: var(--text); }
+      .${c("tab")}[aria-selected="true"] { color: var(--text); background: var(--surface); border-color: var(--border); border-bottom-color: var(--surface); }
+
+      .${c("status")} { padding: 6px 8px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: 5px; background: var(--subtle); overflow-wrap: anywhere; }
+      .${c("status")}.${c("error")} { color: var(--danger); }
+      .${c("section")} { padding: 10px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+      .${c("help")} { font-size: 11px; color: var(--muted); }
+
+      .${c("ui")} .${c("field")} { display: flex; flex-direction: column; margin: 0 0 8px; font: inherit; color: inherit; }
+      .${c("field")} > span:first-child { font-weight: 600; margin-bottom: 3px; }
+      .${c("field")} > input, .${c("field")} > select, .${c("field")} > textarea { width: 100%; height: auto; box-sizing: border-box; margin: 0; padding: 5px 7px;
+        font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; box-shadow: none; }
+      .${c("field")} > input:focus, .${c("field")} > select:focus, .${c("field")} > textarea:focus { outline: none; border-color: var(--accent); }
+      .${c("field")} > .${c("help")} { margin-top: 3px; }
+      .${c("ui")} .${c("check")} { display: flex; align-items: center; gap: 7px; margin: 0; padding: 5px 4px; font: inherit; color: inherit; cursor: pointer; }
+      .${c("check")} > input { width: auto; margin: 0; }
+
+      .${c("buttons")} { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+      .${c("button")} { margin: 0; padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer;
+        color: var(--on); background: var(--accent); border: 1px solid transparent; border-radius: 5px; }
+      .${c("button")}.${c("go")} { background: var(--go); }
+      .${c("button")}.${c("danger")} { background: var(--danger); }
+      .${c("button")}.${c("secondary")} { color: var(--text); background: var(--hover); border-color: var(--border); }
+      .${c("button")}:disabled { opacity: .45; cursor: not-allowed; }
+      .${c("button")}:focus-visible, .${c("tab")}:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+      .${c("popup")} { padding: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 4px 16px rgba(0, 0, 0, .25); }
+    `;
+
+    // el("div", { class, text, onclick, any attribute }, [nodes or strings])
+    function el(tag, props = {}, children = []) {
+      const node = document.createElement(tag);
+      for (const [key, value] of Object.entries(props)) {
+        if (value == null || value === false) continue;
+        if (key === "text") node.textContent = value;
+        else if (key.startsWith("on") && typeof value === "function") node.addEventListener(key.slice(2), value);
+        else node.setAttribute(key, value === true ? "" : value);
+      }
+      node.append(...[].concat(children).filter((child) => child != null && child !== false));
+      return node;
+    }
+
+    return {
+      c,
+      el,
+
+      // Call once at startup. `extra` is the script's own CSS.
+      addStyles(extra = "") {
+        const id = c("styles");
+        document.getElementById(id)?.remove();
+        document.head.append(el("style", { id, text: CSS + extra }));
+      },
+
+      // Outer wrapper for everything in the sidebar tab.
+      tabPane: (children) => el("div", { class: `${c("ui")} ${c("tabpane")}` }, children),
+
+      header: (name, version) => el("h2", {}, [name, el("span", { text: `v${version}` })]),
+
+      // items: [[id, label], ...]. onSelect gets the id of the tab that was clicked.
+      tabs(items, activeId, onSelect) {
+        const buttons = items.map(([id, label]) =>
+          el("button", {
+            type: "button", role: "tab", class: c("tab"), "aria-selected": String(id === activeId), text: label,
+            onclick: (e) => {
+              for (const b of buttons) b.setAttribute("aria-selected", String(b === e.currentTarget));
+              onSelect(id);
+            },
+          })
+        );
+        return el("div", { class: c("tabs"), role: "tablist" }, buttons);
+      },
+
+      status(text = "", isError = false) {
+        const node = el("div", { class: c("status"), role: "status" });
+        const set = (newText, error = false) => {
+          node.textContent = newText;
+          node.classList.toggle(c("error"), error);
+        };
+        set(text, isError);
+        return { node, set };
+      },
+
+      section: (title, children) => el("div", { class: c("section") }, [title && el("h3", { text: title }), ...[].concat(children)]),
+
+      help: (text) => el("div", { class: c("help"), text }),
+
+      // control: an input, select or textarea.
+      field: (label, control, help) =>
+        el("label", { class: c("field") }, [el("span", { text: label }), control, help && el("span", { class: c("help"), text: help })]),
+
+      check: (label, checked, onChange) =>
+        el("label", { class: c("check") }, [
+          el("input", { type: "checkbox", checked, onchange: (e) => onChange(e.target.checked) }),
+          el("span", { text: label }),
+        ]),
+
+      // kind: "primary", "secondary", "go" or "danger".
+      button: (text, kind, onClick, props = {}) =>
+        el("button", { type: "button", ...props, class: `${c("button")} ${c(kind)}`, text, onclick: onClick }),
+
+      buttons: (children) => el("div", { class: c("buttons") }, children),
+
+      // Look only. The script places it on screen and handles dragging.
+      popup: (children) => el("div", { class: `${c("ui")} ${c("popup")}` }, children),
+    };
+  }
+  // ==/UI KIT==
+
+    const ui = createUiKit("wcw");
+    const POPUP_STYLE = `
+        .wcw-popup { position: fixed; z-index: 1000; left: 50%; top: 50%; transform: translate(-50%, -50%); cursor: move; user-select: none; }
+        .wcw-popup a, .wcw-popup button, .wcw-popup input { cursor: pointer; }
+        .wcw-popup img { display: block; width: 400px; border-radius: 4px; }
+        .wcw-popup video { display: block; border-radius: 4px; }
+        .wcw-popup .wcw-status { width: 400px; box-sizing: border-box; margin: 0; }
+        .wcw-popup .wcw-buttons { max-width: 400px; margin-top: 10px; }
+        .wcw-popup .wcw-close { margin-left: auto; }
+        .wcw-time { margin-top: 10px; text-align: center; font-variant-numeric: tabular-nums; }
+        .wcw-popup input[type="range"] { display: block; width: 100%; margin: 6px 0 0; accent-color: var(--accent); }
+        .wcw-play { min-width: 62px; }
+    `;
+
     let popupPosition = null; // Last dragged position, so the popup stays put when switching views/refreshing
 
     function makeDraggable(popup) {
-        if (!document.getElementById("canada-webcams-popup-style")) {
-            const style = document.createElement("style");
-            style.id = "canada-webcams-popup-style";
-            style.textContent = ".canada-webcams-popup { cursor: move; user-select: none; }"
-                + " .canada-webcams-popup a, .canada-webcams-popup button, .canada-webcams-popup input { cursor: pointer; }";
-            document.head.appendChild(style);
-        }
-        popup.classList.add("canada-webcams-popup");
-
         if (popupPosition) { movePopup(popup, popupPosition.left, popupPosition.top); }
 
         // Keep the popup on screen when its content changes size (image load, replay frames, etc.)
@@ -267,192 +403,78 @@
         popup.style.top = Math.min(Math.max(0, top), maxTop) + "px";
     }
 
+    function openPopup(id, children) {
+        const popup = ui.popup(children);
+        popup.id = id;
+        document.body.appendChild(popup);
+        makeDraggable(popup);
+        return popup;
+    }
+
+    // Close sits at the right end of its row of buttons
+    function closeButton(onClose) {
+        const button = ui.button("Close", "secondary", onClose);
+        button.classList.add("wcw-close");
+        return button;
+    }
+
     function showCameraDetails(camera, cameras, camera_index) {
-        const existingPopup = document.getElementById("camera-details-popup");
-        if (existingPopup) {
-            document.body.removeChild(existingPopup);
-        }
+        document.getElementById("camera-details-popup")?.remove();
 
-        const detailsDiv = document.createElement("div");
-        detailsDiv.id = "camera-details-popup";
-        detailsDiv.style.position = "fixed";
-        detailsDiv.style.zIndex = "1000";
-        detailsDiv.style.left = "50%";
-        detailsDiv.style.top = "50%";
-        detailsDiv.style.transform = "translate(-50%, -50%)";
-        detailsDiv.style.backgroundColor = "white";
-        detailsDiv.style.border = "1px solid black";
-        detailsDiv.style.padding = "10px";
-        detailsDiv.style.boxShadow = "0px 0px 10px rgba(0, 0, 0, 0.5)";
+        let imageURL = camera.imageURL;
+        if (camera.sourceName === "Ottawa") { imageURL += "&timems=" + new Date().getTime(); }
+        else if (camera.sourceName !== "Chilliwack") { imageURL += "?t=" + new Date().getTime(); }
 
-        const link = document.createElement("a");
-        link.href = camera.imageURL;
-        link.target = "_blank";
+        const popup = openPopup("camera-details-popup", [
+            ui.el("a", { href: camera.imageURL, target: "_blank" }, ui.el("img", { src: imageURL })),
 
-        const img = document.createElement("img");
-        img.src = camera.sourceName !== "Ottawa" ? camera.imageURL + "?t=" + new Date().getTime() : camera.imageURL + "&timems=" + new Date().getTime();
-        img.src = camera.sourceName === "Chilliwack" ? camera.imageURL : img.src;
-        img.style.width = "400px";
-        img.style.display = "block";
-        img.style.margin = "10px 0";
-        link.appendChild(img);
-        detailsDiv.appendChild(link);
+            cameras.length !== 1 && ui.buttons([
+                ui.el("b", { text: "Choose View:" }),
+                ...cameras.map((view, index) => ui.button(
+                    view.orientation == null || view.orientation === "" ? `View ${index + 1}` : view.orientation,
+                    index === camera_index ? "primary" : "secondary",
+                    () => showCameraDetails(view, cameras, index)
+                )),
+            ]),
 
-        // Create a horizontal container for the label and buttons
-        const orientationWrapper = document.createElement("div");
-        orientationWrapper.style.display = "flex";
-        orientationWrapper.style.alignItems = "center";
-        orientationWrapper.style.justifyContent = "center";
-        orientationWrapper.style.marginBottom = "10px";
-        orientationWrapper.style.gap = "10px"; // Add spacing between label and buttons
-
-        const orientationLabel = document.createElement("span");
-        orientationLabel.textContent = "Choose View:";
-        orientationLabel.style.fontWeight = "bold";
-        orientationLabel.style.whiteSpace = "nowrap"; // Prevent wrapping
-
-        const buttonContainer = document.createElement("div");
-        buttonContainer.style.display = "flex";
-        buttonContainer.style.flexWrap = "wrap";
-        buttonContainer.style.gap = "5px"; // Add spacing between buttons
-
-        if (cameras.length !== 1) {
-            orientationWrapper.appendChild(orientationLabel);
-            orientationWrapper.appendChild(buttonContainer);
-            detailsDiv.appendChild(orientationWrapper);
-            cameras.forEach((camera, index) => {
-                const orientation = camera.orientation == null || camera.orientation === "" ? `View ${index + 1}` : camera.orientation;
-                const cameraButton = document.createElement("button");
-                cameraButton.textContent = orientation;
-                cameraButton.style.margin = "5px";
-                cameraButton.style.padding = "10px";
-                cameraButton.onclick = function () {
-                    showCameraDetails(camera, cameras, index);
-                };
-
-                if (camera_index === index) { cameraButton.style.backgroundColor = "#00c200"; }
-                buttonContainer.appendChild(cameraButton);
-            });
-        }
-
-        if (camera.replayURL) {
-            const replayButton = document.createElement("button");
-            replayButton.textContent = "Replay";
-            replayButton.style.margin = "10px";
-            replayButton.style.padding = "10px";
-            replayButton.onclick = function () {
-                if (camera.sourceName === "DriveBC") {
-                    document.body.removeChild(detailsDiv);
-                    showDriveBCReplayPlayer(camera);
-                } else if (camera.sourceName === "QuebecProvincial") {
-                    document.body.removeChild(detailsDiv);
-                    showReplayPlayer(camera);
-                }
-            };
-            detailsDiv.appendChild(replayButton);
-        }
-
-        const refreshButton = document.createElement("button");
-        refreshButton.textContent = "↺";
-        refreshButton.style.margin = "10px";
-        refreshButton.style.padding = "10px";
-        refreshButton.onclick = function () {
-            showCameraDetails(camera, cameras, camera_index);
-        };
-        if (camera.sourceName !== "Chilliwack") { detailsDiv.appendChild(refreshButton);}
-
-        const closeButton = document.createElement("button");
-        closeButton.textContent = "Close";
-        closeButton.style.margin = "10px";
-        closeButton.style.padding = "10px";
-        closeButton.onclick = function () {
-            document.body.removeChild(detailsDiv);
-        };
-        detailsDiv.appendChild(closeButton);
-
-        document.body.appendChild(detailsDiv);
-        makeDraggable(detailsDiv);
+            ui.buttons([
+                camera.replayURL && ui.button("Replay", "secondary", () => {
+                    if (camera.sourceName === "DriveBC") {
+                        popup.remove();
+                        showDriveBCReplayPlayer(camera);
+                    } else if (camera.sourceName === "QuebecProvincial") {
+                        popup.remove();
+                        showReplayPlayer(camera);
+                    }
+                }),
+                camera.sourceName !== "Chilliwack" && ui.button("Refresh", "secondary", () => showCameraDetails(camera, cameras, camera_index)),
+                closeButton(() => popup.remove()),
+            ]),
+        ]);
     }
 
     function showReplayPlayer(camera){
-        const detailsDiv = document.createElement("div");
-        detailsDiv.id = "video-viewer-popup";
-        detailsDiv.style.position = "fixed";
-        detailsDiv.style.zIndex = "1000";
-        detailsDiv.style.left = "50%";
-        detailsDiv.style.top = "50%";
-        detailsDiv.style.transform = "translate(-50%, -50%)";
-        detailsDiv.style.backgroundColor = "white";
-        detailsDiv.style.border = "1px solid black";
-        detailsDiv.style.padding = "10px";
-        detailsDiv.style.boxShadow = "0px 0px 10px rgba(0, 0, 0, 0.5)";
-
-        const link = document.createElement("a");
-        link.href = camera.replayURL;
-        link.target = "_blank";
-
-        const video = document.createElement("video");
-        video.src = camera.replayURL;
+        const video = ui.el("video", { src: camera.replayURL });
         video.play();
-        link.appendChild(video);
-        detailsDiv.appendChild(link);
 
-        const refreshButton = document.createElement("button");
-        refreshButton.textContent = "↺";
-        refreshButton.style.margin = "10px";
-        refreshButton.style.padding = "10px";
-        refreshButton.onclick = function () {
-            document.body.removeChild(detailsDiv); showReplayPlayer(camera);
-        };
-        detailsDiv.appendChild(refreshButton);
-
-        const closeButton = document.createElement("button");
-        closeButton.textContent = "Close";
-        closeButton.style.margin = "10px";
-        closeButton.style.padding = "10px";
-        closeButton.onclick = function () {
-            document.body.removeChild(detailsDiv);
-        };
-        detailsDiv.appendChild(closeButton);
-
-        document.body.appendChild(detailsDiv);
-        makeDraggable(detailsDiv);
+        const popup = openPopup("video-viewer-popup", [
+            ui.el("a", { href: camera.replayURL, target: "_blank" }, video),
+            ui.buttons([
+                ui.button("Refresh", "secondary", () => { popup.remove(); showReplayPlayer(camera); }),
+                closeButton(() => popup.remove()),
+            ]),
+        ]);
     }
 
     function showDriveBCReplayPlayer(camera){
-        const existingPopup = document.getElementById("camera-details-popup");
-        if (existingPopup) { document.body.removeChild(existingPopup); }
+        document.getElementById("camera-details-popup")?.remove();
 
         const cameraId = camera.replayURL;
-
-        const detailsDiv = document.createElement("div");
-        detailsDiv.id = "camera-details-popup";
-        detailsDiv.style.position = "fixed";
-        detailsDiv.style.zIndex = "1000";
-        detailsDiv.style.left = "50%";
-        detailsDiv.style.top = "50%";
-        detailsDiv.style.transform = "translate(-50%, -50%)";
-        detailsDiv.style.backgroundColor = "white";
-        detailsDiv.style.border = "1px solid black";
-        detailsDiv.style.padding = "10px";
-        detailsDiv.style.boxShadow = "0px 0px 10px rgba(0, 0, 0, 0.5)";
-
-        // Loading message
-        const loadingMsg = document.createElement("div");
-        loadingMsg.textContent = "Loading replay...";
-        loadingMsg.style.textAlign = "center";
-        loadingMsg.style.padding = "20px";
-        detailsDiv.appendChild(loadingMsg);
-
-        const closeButtonLoading = document.createElement("button");
-        closeButtonLoading.textContent = "Close";
-        closeButtonLoading.style.margin = "10px";
-        closeButtonLoading.style.padding = "10px";
-        closeButtonLoading.onclick = function () { document.body.removeChild(detailsDiv); };
-        detailsDiv.appendChild(closeButtonLoading);
-
-        document.body.appendChild(detailsDiv);
-        makeDraggable(detailsDiv);
+        const loading = ui.status("Loading replay...");
+        const popup = openPopup("camera-details-popup", [
+            loading.node,
+            ui.buttons(closeButton(() => popup.remove())),
+        ]);
 
         // Fetch frame list from DriveBC API
         GM_xmlhttpRequest({
@@ -460,43 +482,21 @@
             url: `https://www.drivebc.ca/api/webcams/${cameraId}/replayTheDay/?format=json`,
             onload: function(response) {
                 let frames;
-                try { frames = JSON.parse(response.responseText); } catch(e) { loadingMsg.textContent = "Failed to load replay data."; return; }
-                if (!frames || frames.length === 0) { loadingMsg.textContent = "No replay frames available."; return; }
+                try { frames = JSON.parse(response.responseText); } catch(e) { loading.set("Failed to load replay data.", true); return; }
+                if (!frames || frames.length === 0) { loading.set("No replay frames available."); return; }
 
                 // Preload all frame images
                 const preloadedImages = [];
                 let loadedCount = 0;
 
                 function onAllImagesLoaded(){
-                    // Clear loading state
-                    detailsDiv.innerHTML = "";
-
                     let currentFrame = 0;
                     let playing = false;
                     let playInterval = null;
 
                     // Frame display - use preloaded images directly to avoid re-fetching
-                    const link = document.createElement("a");
-                    link.target = "_blank";
-                    link.href = preloadedImages[0].src;
-
-                    preloadedImages.forEach(function(preImg){
-                        preImg.style.width = "400px";
-                        preImg.style.display = "block";
-                    });
-
-                    const imgContainer = document.createElement("div");
-                    imgContainer.style.margin = "10px 0";
-                    link.appendChild(preloadedImages[0]);
-                    imgContainer.appendChild(link);
-                    detailsDiv.appendChild(imgContainer);
-
-                    // Timestamp label
-                    const timeLabel = document.createElement("div");
-                    timeLabel.style.textAlign = "center";
-                    timeLabel.style.marginBottom = "5px";
-                    timeLabel.style.fontFamily = "monospace";
-                    detailsDiv.appendChild(timeLabel);
+                    const link = ui.el("a", { href: preloadedImages[0].src, target: "_blank" }, preloadedImages[0]);
+                    const timeLabel = ui.el("div", { class: "wcw-time" });
 
                     function formatTimestamp(ts){
                         if (ts.length < 14) return ts;
@@ -509,8 +509,7 @@
 
                     function updateFrame(){
                         link.href = preloadedImages[currentFrame].src;
-                        link.innerHTML = "";
-                        link.appendChild(preloadedImages[currentFrame]);
+                        link.replaceChildren(preloadedImages[currentFrame]);
                         slider.value = currentFrame;
                         timeLabel.textContent = formatTimestamp(frames[currentFrame]) + "  (" + (currentFrame + 1) + "/" + frames.length + ")";
                     }
@@ -518,51 +517,27 @@
                     function stopPlayback(){
                         playing = false;
                         if (playInterval) { clearInterval(playInterval); playInterval = null; }
-                        playBtn.textContent = "▶";
+                        playBtn.textContent = "Play";
                     }
 
-                    // Slider
-                    const slider = document.createElement("input");
-                    slider.type = "range";
-                    slider.min = 0;
-                    slider.max = frames.length - 1;
-                    slider.value = 0;
-                    slider.style.width = "400px";
-                    slider.style.display = "block";
-                    slider.style.margin = "0 auto 10px auto";
+                    const slider = ui.el("input", { type: "range", min: 0, max: frames.length - 1, value: 0 });
                     slider.oninput = function(){
                         currentFrame = parseInt(slider.value);
                         updateFrame();
                         stopPlayback();
                     };
-                    detailsDiv.appendChild(slider);
 
-                    // Controls container
-                    const controls = document.createElement("div");
-                    controls.style.display = "flex";
-                    controls.style.justifyContent = "center";
-                    controls.style.gap = "5px";
-
-                    // Previous frame button
-                    const prevBtn = document.createElement("button");
-                    prevBtn.textContent = "⏮";
-                    prevBtn.style.padding = "10px";
-                    prevBtn.onclick = function(){
+                    const prevBtn = ui.button("Previous", "secondary", () => {
                         stopPlayback();
                         if (currentFrame > 0) { currentFrame--; updateFrame(); }
-                    };
-                    controls.appendChild(prevBtn);
+                    });
 
-                    // Play/Pause button
-                    const playBtn = document.createElement("button");
-                    playBtn.textContent = "▶";
-                    playBtn.style.padding = "10px";
-                    playBtn.onclick = function(){
+                    const playBtn = ui.button("Play", "primary", () => {
                         if (playing){
                             stopPlayback();
                         } else {
                             playing = true;
-                            playBtn.textContent = "⏸";
+                            playBtn.textContent = "Pause";
                             if (currentFrame >= frames.length - 1) { currentFrame = 0; }
                             playInterval = setInterval(function(){
                                 currentFrame++;
@@ -570,30 +545,19 @@
                                 updateFrame();
                             }, 200);
                         }
-                    };
-                    controls.appendChild(playBtn);
+                    });
+                    playBtn.classList.add("wcw-play");
 
-                    // Next frame button
-                    const nextBtn = document.createElement("button");
-                    nextBtn.textContent = "⏭";
-                    nextBtn.style.padding = "10px";
-                    nextBtn.onclick = function(){
+                    const nextBtn = ui.button("Next", "secondary", () => {
                         stopPlayback();
                         if (currentFrame < frames.length - 1) { currentFrame++; updateFrame(); }
-                    };
-                    controls.appendChild(nextBtn);
+                    });
 
-                    // Close button
-                    const closeButton = document.createElement("button");
-                    closeButton.textContent = "Close";
-                    closeButton.style.padding = "10px";
-                    closeButton.onclick = function () {
-                        stopPlayback();
-                        document.body.removeChild(detailsDiv);
-                    };
-                    controls.appendChild(closeButton);
-
-                    detailsDiv.appendChild(controls);
+                    // Replaces the loading message
+                    popup.replaceChildren(link, timeLabel, slider, ui.buttons([
+                        prevBtn, playBtn, nextBtn,
+                        closeButton(() => { stopPlayback(); popup.remove(); }),
+                    ]));
 
                     // Initialize display
                     updateFrame();
@@ -604,7 +568,7 @@
                     const preImg = new Image();
                     preImg.onload = preImg.onerror = function(){
                         loadedCount++;
-                        loadingMsg.textContent = "Loading replay... (" + loadedCount + "/" + frames.length + ")";
+                        loading.set("Loading replay... (" + loadedCount + "/" + frames.length + ")");
                         if (loadedCount >= frames.length) { onAllImagesLoaded(); }
                     };
                     preImg.src = `https://www.drivebc.ca/images/replaytheday/${cameraId}/${ts}.jpg`;
@@ -612,7 +576,7 @@
                 });
             },
             onerror: function() {
-                loadingMsg.textContent = "Failed to load replay data.";
+                loading.set("Failed to load replay data.", true);
             }
         });
     }
